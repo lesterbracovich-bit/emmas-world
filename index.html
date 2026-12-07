@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emma's World — ¡Felices 2 Añitos, Emma Isabella!</title>
+  <meta name="description" content="Descarga gratis Emma's World para Android. Un juego mágico creado con todo nuestro amor para celebrar el cumpleaños número 2 de Emma Isabella Bracovich Polanco." />
+  <meta name="theme-color" content="#FF6BA9" />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Emma's World — ¡Felices 2 Añitos, Emma Isabella!" />
+  <meta property="og:description" content="Un juego mágico creado con amor para celebrar sus 2 añitos. Mira sus fotos, déjale un abrazo y descarga el juego gratis para Android." />
+  <meta property="og:url" content="https://lesterbracovich-bit.github.io/emmas-world/" />
+  <meta property="og:image" content="https://lesterbracovich-bit.github.io/emmas-world/assets/og_preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://lesterbracovich-bit.github.io/emmas-world/assets/og_preview.jpg" />
+
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/emma_app_icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #FFF8FB;
+      --card: #FFFFFF;
+      --pink: #FF6BA9;
+      --pink-deep: #E5488B;
+      --mint: #22C7A9;
+      --mint-deep: #15A389;
+      --lavender: #9B72F2;
+      --gold: #FFB830;
+      --plum: #2F213B;
+      --plum-soft: #645373;
+      --border: rgba(255, 107, 169, 0.22);
+      --shadow-soft: 0 14px 36px rgba(132, 68, 120, 0.11);
+      --shadow-btn: 0 12px 26px rgba(34, 199, 169, 0.34);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 184, 218, 0.36), transparent 38%),
+        radial-gradient(circle at 88% 14%, rgba(185, 240, 230, 0.42), transparent 36%),
+        radial-gradient(circle at 82% 65%, rgba(212, 190, 255, 0.28), transparent 42%),
+        var(--bg);
+      color: var(--plum);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Nunito', 'Segoe UI', system-ui, sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* Top Rainbow Ribbon */
+    .rainbow-ribbon {
+      height: 8px;
+      width: 100%;
+      background: linear-gradient(90deg, #FF6BA9 0%, #FFB830 25%, #6EDDA5 50%, #22C7A9 72%, #9B72F2 100%);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(255, 107, 169, 0.25);
+    }
+
+    /* Floating decorative hearts/stars */
+    .ambient-floats {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      opacity: 0.28;
+      animation: floatGentle 9s ease-in-out infinite;
+      user-select: none;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-16px) rotate(8deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .float-item { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 26px;
+      text-align: center;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border: 2px solid var(--border);
+      border-radius: 34px;
+      padding: 34px 22px 30px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      top: -90px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 420px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(255, 107, 169, 0.16), rgba(155, 114, 242, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #FFE4F1, #F3E9FF);
+      color: #C72B78;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 107, 169, 0.35);
+      margin-bottom: 22px;
+    }
+
+    .icon-showcase {
+      position: relative;
+      width: 158px;
+      height: 158px;
+      margin: 0 auto 20px;
+    }
+
+    .icon-halo {
+      position: absolute;
+      inset: -14px;
+      border-radius: 46px;
+      background: radial-gradient(circle, rgba(255, 107, 169, 0.45), rgba(34, 199, 169, 0.28), transparent 72%);
+      filter: blur(12px);
+      z-index: 0;
+    }
+
+    .app-icon-img {
+      position: relative;
+      z-index: 1;
+      width: 158px;
+      height: 158px;
+      border-radius: 36px;
+      object-fit: cover;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 14px 30px rgba(74, 38, 86, 0.22);
+    }
+
+    .age-badge {
+      position: absolute;
+      right: -10px;
+      bottom: -8px;
+      z-index: 2;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #FFD34E, #FF9E2C);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.45rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3.5px solid #FFFFFF;
+      box-shadow: 0 6px 16px rgba(255, 158, 44, 0.45);
+      transform: rotate(8deg);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 6vw, 3.15rem);
+      color: var(--plum);
+      margin-bottom: 6px;
+      line-height: 1.1;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.02rem, 2.8vw, 1.24rem);
+      color: var(--plum-soft);
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .hero-subtitle strong {
+      color: #8445B5;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--mint) 0%, #17B89A 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1.18rem;
+      padding: 16px 32px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(34, 199, 169, 0.42);
+      filter: brightness(1.03);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, var(--pink) 0%, var(--pink-deep) 100%);
+      box-shadow: 0 12px 24px rgba(255, 107, 169, 0.32);
+    }
+
+    .btn-pink:hover {
+      box-shadow: 0 16px 28px rgba(255, 107, 169, 0.42);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #FFFFFF;
+      color: var(--plum);
+      border: 2px solid rgba(155, 114, 242, 0.3);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 13px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+      background: #FAF5FF;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      background: #FAF3F8;
+      color: var(--plum-soft);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(155, 114, 242, 0.16);
+    }
+
+    .device-notice {
+      max-width: 620px;
+      margin: 18px auto 0;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .device-notice.ios {
+      display: block;
+      background: #FFF4E5;
+      border: 1.5px solid rgba(255, 184, 48, 0.45);
+      color: #7D4E00;
+    }
+
+    .device-notice.android {
+      display: block;
+      background: #E8FBF6;
+      border: 1.5px solid rgba(34, 199, 169, 0.38);
+      color: #0F6A59;
+    }
+
+    /* Sections */
+    section {
+      padding: 26px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--pink-deep);
+      background: rgba(255, 107, 169, 0.12);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.55rem, 4.2vw, 2.15rem);
+      color: var(--plum);
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--plum-soft);
+      max-width: 620px;
+      margin: 0 auto;
+      font-weight: 600;
+    }
+
+    /* Dedication Card */
+    .dedication-card {
+      background: linear-gradient(145deg, #FFFFFF 0%, #FFF3F9 55%, #F6F0FF 100%);
+      border: 2px solid rgba(255, 107, 169, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 32px 24px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      position: relative;
+    }
+
+    .quote-mark {
+      font-family: Georgia, serif;
+      font-size: 3.4rem;
+      line-height: 1;
+      color: rgba(255, 107, 169, 0.35);
+      margin-bottom: -10px;
+    }
+
+    .dedication-text {
+      font-size: clamp(1.08rem, 2.9vw, 1.32rem);
+      font-weight: 700;
+      color: var(--plum);
+      max-width: 720px;
+      margin: 0 auto 20px;
+      line-height: 1.72;
+    }
+
+    .dedication-author {
+      font-family: 'Fredoka', sans-serif;
+      color: #8445B5;
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    .hug-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hug-counter {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--pink-deep);
+      min-height: 22px;
+    }
+
+    /* Real to 3D Comparison */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 680px) {
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compare-card {
+      background: var(--card);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      border: 2px solid rgba(155, 114, 242, 0.16);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .compare-media {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FFF4FA;
+      margin-bottom: 14px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .compare-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.3s ease;
+    }
+
+    .compare-media:hover img {
+      transform: scale(1.03);
+    }
+
+    .compare-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--plum);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .compare-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+
+    .compare-card p {
+      font-size: 0.94rem;
+      color: var(--plum-soft);
+      font-weight: 600;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .polaroid {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 12px 12px 16px;
+      box-shadow: var(--shadow-soft);
+      border: 1.5px solid rgba(255, 107, 169, 0.18);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-align: center;
+    }
+
+    .polaroid:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(132, 68, 120, 0.16);
+    }
+
+    .polaroid-frame {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #FDF2F8;
+      margin-bottom: 10px;
+    }
+
+    .polaroid-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .polaroid-caption {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      color: var(--plum);
+    }
+
+    .polaroid-sub {
+      font-size: 0.84rem;
+      color: var(--plum-soft);
+      font-weight: 600;
+    }
+
+    /* Game Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 760px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      border: 2px solid rgba(34, 199, 169, 0.18);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #FFE4F1, #F1EAFF);
+    }
+
+    .feature-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 6px;
+    }
+
+    .feature-card p {
+      font-size: 0.94rem;
+      color: var(--plum-soft);
+      font-weight: 600;
+    }
+
+    /* Install Steps */
+    .steps-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      border: 2px solid rgba(34, 199, 169, 0.25);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 760px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .step-box {
+      background: #FAFDFC;
+      border: 1.5px solid rgba(34, 199, 169, 0.22);
+      border-radius: 18px;
+      padding: 18px 16px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--mint);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .step-box p {
+      font-size: 0.91rem;
+      color: var(--plum-soft);
+      font-weight: 600;
+    }
+
+    /* Bottom CTA & Footer */
+    .bottom-cta {
+      background: linear-gradient(135deg, #FFE6F2 0%, #EFE8FF 50%, #E3FAF4 100%);
+      border-radius: var(--radius-lg);
+      padding: 32px 22px;
+      text-align: center;
+      border: 2px solid rgba(255, 107, 169, 0.25);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px 40px;
+      color: var(--plum-soft);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 16, 38, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 18px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 540px;
+      width: 100%;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 16px;
+      background: #FAF4F8;
+    }
+
+    .lightbox-caption {
+      margin-top: 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.08rem;
+      color: var(--plum);
+    }
+
+    .lightbox-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      gap: 10px;
+    }
+
+    .lb-btn {
+      background: #F6EEF8;
+      color: var(--plum);
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lb-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid #FFFFFF;
+      background: var(--pink-deep);
+      color: #FFFFFF;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--plum);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 120;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="rainbow-ribbon" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="ambient-floats" aria-hidden="true">
+    <span class="float-item" style="top:8%;left:6%;font-size:1.7rem;animation-delay:0s;">💖</span>
+    <span class="float-item" style="top:16%;right:7%;font-size:1.6rem;animation-delay:1.5s;">⭐</span>
+    <span class="float-item" style="top:42%;left:4%;font-size:1.5rem;animation-delay:3s;">🌈</span>
+    <span class="float-item" style="top:58%;right:5%;font-size:1.8rem;animation-delay:2.2s;">🎈</span>
+    <span class="float-item" style="top:78%;left:8%;font-size:1.5rem;animation-delay:4s;">✨</span>
+    <span class="float-item" style="top:86%;right:8%;font-size:1.7rem;animation-delay:0.8s;">💖</span>
+  </div>
+
+  <main class="container">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="hero-card">
+        <div class="pill-badge">✨ ¡Celebrando sus 2 añitos! ✨</div>
+
+        <div class="icon-showcase">
+          <div class="icon-halo"></div>
+          <img class="app-icon-img" src="./assets/emma_app_icon.png" alt="Ícono de Emma's World" />
+          <div class="age-badge" title="2 Añitos">2</div>
+        </div>
+
+        <h1>Emma's World</h1>
+        <p class="hero-subtitle">
+          Un regalo de cumpleaños para <strong>Emma Isabella Bracovich Polanco</strong>
+        </p>
+
+        <a
+          class="btn-primary"
+          href="https://github.com/lesterbracovich-bit/emmas-world/releases/latest/download/EmmaWorld.apk"
+          download="EmmaWorld.apk"
+        >
+          <span>📱</span>
+          <span>Descargar Juego Gratis (Android)</span>
+        </a>
+
+        <div class="meta-chips">
+          <span class="chip">Versión 1.3</span>
+          <span class="chip">76 MB</span>
+          <span class="chip">Gratis y seguro</span>
+          <span class="chip">Sin anuncios</span>
+        </div>
+
+        <div id="device-notice" class="device-notice"></div>
+      </div>
+    </header>
+
+    <!-- DEDICATORIA -->
+    <section aria-labelledby="dedicatoria-title">
+      <div class="dedication-card">
+        <span class="section-tag">🎂 Mensaje Especial</span>
+        <h2 id="dedicatoria-title" style="margin-bottom: 10px;">Para Nuestra Niña Preciosa</h2>
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <p class="dedication-text">
+          Feliz cumpleaños número dos, mi niña preciosa. Te veo crecer y mi corazón se inunda de felicidad.
+          Quiero verte y ayudarte a crecer sana y feliz, protegerte y amarte cada día con todas mis fuerzas.
+        </p>
+        <p class="dedication-author">— Con todo el amor del mundo para Emma Isabella 💖</p>
+
+        <div class="hug-row">
+          <button type="button" id="hug-btn" class="btn-primary btn-pink">
+            <span>💖</span>
+            <span>Enviar abrazo y confeti a Emma</span>
+          </button>
+          <div id="hug-counter" class="hug-counter"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DE LA VIDA REAL AL JUEGO -->
+    <section aria-labelledby="avatar-title">
+      <div class="section-header">
+        <span class="section-tag">🌟 La Inspiración</span>
+        <h2 id="avatar-title">De la Vida Real al Juego</h2>
+        <p>¡El personaje de Emma's World está inspirado en nuestra pequeña estrella y su look favorito de arcoíris!</p>
+      </div>
+
+      <div class="compare-grid">
+        <article class="compare-card">
+          <div class="compare-media" data-lightbox-src="./assets/foto_05_arcoiris.jpg" data-lightbox-cap="Nuestra Emma real, lista para brillar con su camiseta de arcoíris">
+            <img src="./assets/foto_05_arcoiris.jpg" alt="Emma Isabella con su camiseta de arcoíris y moñito turquesa" loading="lazy" />
+            <span class="compare-pill">📸 Emma Real</span>
+          </div>
+          <h3>Nuestra Princesa Emma</h3>
+          <p>Su camiseta de arcoíris, sus rizos y su lazo turquesa inspiraron todo el mundo del juego.</p>
+        </article>
+
+        <article class="compare-card">
+          <div class="compare-media" data-lightbox-src="./assets/emma_avatar.jpg" data-lightbox-cap="Avatar 3D de Emma en Emma's World">
+            <img src="./assets/emma_avatar.jpg" alt="Avatar 3D de Emma en el juego" loading="lazy" />
+            <span class="compare-pill">🎮 Emma 3D en el Juego</span>
+          </div>
+          <h3>Emma en 3D</h3>
+          <p>Baila, ríe, juega contigo y se viste con decenas de atuendos y accesorios mágicos.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALERÍA DE FOTOS -->
+    <section aria-labelledby="galeria-title">
+      <div class="section-header">
+        <span class="section-tag">📷 Álbum de Recuerdos</span>
+        <h2 id="galeria-title">Creciendo Contigo</h2>
+        <p>Toca cualquier foto para verla en grande</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="polaroid" data-lightbox-src="./assets/foto_01_bebe.jpg" data-lightbox-cap="Dulces sueños — Tus primeros días con nosotros">
+          <div class="polaroid-frame">
+            <img src="./assets/foto_01_bebe.jpg" alt="Emma recién nacida durmiendo con su cintillo de flores" loading="lazy" />
+          </div>
+          <figcaption class="polaroid-caption">Dulces Sueños</figcaption>
+          <div class="polaroid-sub">Tus primeros días de vida</div>
+        </figure>
+
+        <figure class="polaroid" data-lightbox-src="./assets/foto_02_sonrisa.jpg" data-lightbox-cap="Primera gran sonrisa que nos robó el corazón">
+          <div class="polaroid-frame">
+            <img src="./assets/foto_02_sonrisa.jpg" alt="Emma bebé sonriendo muy feliz" loading="lazy" />
+          </div>
+          <figcaption class="polaroid-caption">Sonrisa Mágica</figcaption>
+          <div class="polaroid-sub">Iluminando cada mañana</div>
+        </figure>
+
+        <figure class="polaroid" data-lightbox-src="./assets/foto_03_feliz.jpg" data-lightbox-cap="Ojitos llenos de curiosidad y alegría">
+          <div class="polaroid-frame">
+            <img src="./assets/foto_03_feliz.jpg" alt="Emma bebé con cintillo rosado sonriendo" loading="lazy" />
+          </div>
+          <figcaption class="polaroid-caption">Pura Alegría</figcaption>
+          <div class="polaroid-sub">Descubriendo el mundo</div>
+        </figure>
+
+        <figure class="polaroid" data-lightbox-src="./assets/foto_04_creciendo.jpg" data-lightbox-cap="Creciendo sana, feliz y llena de chispa">
+          <div class="polaroid-frame">
+            <img src="./assets/foto_04_creciendo.jpg" alt="Emma sonriendo con su vestidito celeste" loading="lazy" />
+          </div>
+          <figcaption class="polaroid-caption">Creciendo Feliz</figcaption>
+          <div class="polaroid-sub">Cada día más grande</div>
+        </figure>
+
+        <figure class="polaroid" data-lightbox-src="./assets/foto_05_arcoiris.jpg" data-lightbox-cap="¡Lista para sus 2 añitos y para protagonizar Emma's World!">
+          <div class="polaroid-frame">
+            <img src="./assets/foto_05_arcoiris.jpg" alt="Emma con gafas de gatito y camiseta de arcoíris" loading="lazy" />
+          </div>
+          <figcaption class="polaroid-caption">Estrella de Arcoíris</figcaption>
+          <div class="polaroid-sub">¡Felices 2 añitos!</div>
+        </figure>
+
+        <figure class="polaroid" data-lightbox-src="./assets/emma_app_icon.png" data-lightbox-cap="El ícono oficial de Emma's World para tu teléfono">
+          <div class="polaroid-frame" style="background: #FFF0F7;">
+            <img src="./assets/emma_app_icon.png" alt="Ícono oficial de Emma's World" loading="lazy" />
+          </div>
+          <figcaption class="polaroid-caption">Emma's World</figcaption>
+          <div class="polaroid-sub">¡Tu propio videojuego!</div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- QUÉ HAY EN EL JUEGO -->
+    <section aria-labelledby="features-title">
+      <div class="section-header">
+        <span class="section-tag">🎮 Diversión sin Fin</span>
+        <h2 id="features-title">¿Qué puedes hacer en Emma's World?</h2>
+        <p>Pensado para jugar en familia, aprender y reír juntos</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon">🧸</div>
+          <h3>Juega con Emma 3D</h3>
+          <p>Salúdala, dale galletitas, hazle cosquillas para escucharla reír, mírala bailar o mándala a dormir.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">👗</div>
+          <h3>Vestidor Mágico</h3>
+          <p>Combina camisetas, vestidos, zapatos, gafas, sombreros, bolsos y fondos encantados para Emma.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🌈</div>
+          <h3>8 Minijuegos Divertidos</h3>
+          <p>Rompecabezas, Memoria, Colorear, Laberinto, Atrapar Estrellas, Matemáticas, Palabras y Cruzar Calles.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- GUÍA DE INSTALACIÓN -->
+    <section aria-labelledby="install-title">
+      <div class="steps-card">
+        <div class="section-header" style="margin-bottom: 8px;">
+          <span class="section-tag">📲 Muy Fácil</span>
+          <h2 id="install-title">¿Cómo instalar el juego en Android?</h2>
+          <p>Solo toma 1 minuto y es completamente seguro</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-box">
+            <div class="step-num">1</div>
+            <h3>Descarga el archivo</h3>
+            <p>Toca <strong>Descargar Juego Gratis</strong>. Si el navegador dice <em>"Es posible que el archivo sea dañino"</em>, toca <strong>Descargar de todos modos</strong> (es el aviso normal de Android para apps fuera de Play Store).</p>
+          </div>
+
+          <div class="step-box">
+            <div class="step-num">2</div>
+            <h3>Abre EmmaWorld.apk</h3>
+            <p>Toca la notificación de descarga completada (o ve a tu carpeta <strong>Descargas</strong>) y si Android pregunta, activa <strong>Permitir de esta fuente</strong>.</p>
+          </div>
+
+          <div class="step-box">
+            <div class="step-num">3</div>
+            <h3>¡Instala y a jugar!</h3>
+            <p>Presiona <strong>Instalar</strong> y busca el ícono de Emma en tu pantalla principal para empezar la aventura.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section>
+      <div class="bottom-cta">
+        <h2 style="font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 8px;">¿Listo para jugar con Emma? 🎉</h2>
+        <p style="color: var(--plum-soft); font-weight: 700; max-width: 540px; margin: 0 auto;">
+          Guarda esta página como recuerdo y comparte el regalo con la familia.
+        </p>
+
+        <div class="cta-actions">
+          <a
+            class="btn-primary"
+            href="https://github.com/lesterbracovich-bit/emmas-world/releases/latest/download/EmmaWorld.apk"
+            download="EmmaWorld.apk"
+          >
+            <span>⬇️</span>
+            <span>Descargar EmmaWorld.apk</span>
+          </a>
+
+          <button type="button" id="share-btn" class="btn-secondary">
+            <span>📤</span>
+            <span>Compartir con la familia</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Hecho con infinito amor para <strong>Emma Isabella Bracovich Polanco</strong> en su cumpleaños #2 🎂💖
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de foto">
+    <div class="lightbox-inner">
+      <button type="button" id="lb-close" class="lb-close" aria-label="Cerrar">&times;</button>
+      <img id="lb-img" src="" alt="" />
+      <div id="lb-caption" class="lightbox-caption"></div>
+      <div class="lightbox-controls">
+        <button type="button" id="lb-prev" class="lb-btn">◀ Anterior</button>
+        <span id="lb-index" style="font-weight: 800; color: var(--plum-soft); font-size: 0.9rem;"></span>
+        <button type="button" id="lb-next" class="lb-btn">Siguiente ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      // 1. Device-specific helper message
+      var notice = document.getElementById('device-notice');
+      var ua = navigator.userAgent || '';
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        notice.className = 'device-notice ios';
+        notice.innerHTML = '🍎 Estás viendo esta página desde un iPhone/iPad. El juego funciona en <strong>celulares y tablets Android</strong>, pero disfruta abajo las fotos y dedicatoria de Emma 💖';
+      } else if (/Android/i.test(ua)) {
+        notice.className = 'device-notice android';
+        notice.innerHTML = '🤖 ¡Tu Android es compatible! Toca el botón verde de arriba para descargar <strong>EmmaWorld.apk</strong>.';
+      }
+
+      // 2. Toast helper
+      var toastEl = document.getElementById('toast');
+      var toastTimer;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 2800);
+      }
+
+      // 3. Confetti & Hug Counter
+      var hugCount = parseInt(localStorage.getItem('emma_bday_hugs') || '0', 10);
+      var hugCounterEl = document.getElementById('hug-counter');
+      function renderHugCount() {
+        if (hugCount > 0) {
+          hugCounterEl.textContent = '💖 Abrazos enviados desde este dispositivo: ' + hugCount;
+        }
+      }
+      renderHugCount();
+
+      var canvas = document.getElementById('confetti-canvas');
+      var ctx = canvas.getContext('2d');
+      var particles = [];
+      var animRunning = false;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      var colors = ['#FF6BA9', '#22C7A9', '#FFB830', '#9B72F2', '#FF85B8', '#6EDDA5'];
+      function launchConfetti() {
+        var count = 85;
+        for (var i = 0; i < count; i++) {
+          particles.push({
+            x: window.innerWidth * (0.2 + Math.random() * 0.6),
+            y: window.innerHeight * 0.55,
+            vx: (Math.random() - 0.5) * 14,
+            vy: -Math.random() * 14 - 5,
+            size: 6 + Math.random() * 7,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.25,
+            heart: Math.random() < 0.3,
+            life: 1
+          });
+        }
+        if (!animRunning) {
+          animRunning = true;
+          requestAnimationFrame(tickConfetti);
+        }
+      }
+
+      function tickConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (var i = particles.length - 1; i >= 0; i--) {
+          var p = particles[i];
+          p.vy += 0.34;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          p.life -= 0.008;
+          if (p.y > canvas.height + 40 || p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          if (p.heart) {
+            var s = p.size * 0.6;
+            ctx.beginPath();
+            ctx.moveTo(0, s);
+            ctx.bezierCurveTo(-s * 2, -s * 0.5, -s, -s * 2, 0, -s * 0.6);
+            ctx.bezierCurveTo(s, -s * 2, s * 2, -s * 0.5, 0, s);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          }
+          ctx.restore();
+        }
+        if (particles.length > 0) {
+          requestAnimationFrame(tickConfetti);
+        } else {
+          animRunning = false;
+        }
+      }
+
+      document.getElementById('hug-btn').addEventListener('click', function () {
+        hugCount += 1;
+        localStorage.setItem('emma_bday_hugs', String(hugCount));
+        renderHugCount();
+        launchConfetti();
+        showToast('💖 ¡Abrazo enviado para Emma Isabella!');
+      });
+
+      // 4. Lightbox gallery
+      var items = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox-src]'));
+      var lightbox = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lb-img');
+      var lbCaption = document.getElementById('lb-caption');
+      var lbIndex = document.getElementById('lb-index');
+      var currentIdx = 0;
+
+      function openLightbox(idx) {
+        currentIdx = (idx + items.length) % items.length;
+        var item = items[currentIdx];
+        lbImg.src = item.getAttribute('data-lightbox-src');
+        lbImg.alt = item.getAttribute('data-lightbox-cap') || 'Foto de Emma';
+        lbCaption.textContent = item.getAttribute('data-lightbox-cap') || '';
+        lbIndex.textContent = (currentIdx + 1) + ' / ' + items.length;
+        lightbox.classList.add('open');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+      }
+
+      items.forEach(function (el, idx) {
+        el.addEventListener('click', function () {
+          openLightbox(idx);
+        });
+      });
+
+      document.getElementById('lb-close').addEventListener('click', closeLightbox);
+      document.getElementById('lb-prev').addEventListener('click', function () { openLightbox(currentIdx - 1); });
+      document.getElementById('lb-next').addEventListener('click', function () { openLightbox(currentIdx + 1); });
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(currentIdx - 1);
+        if (e.key === 'ArrowRight') openLightbox(currentIdx + 1);
+      });
+
+      // 5. Share button
+      document.getElementById('share-btn').addEventListener('click', function () {
+        var shareUrl = 'https://lesterbracovich-bit.github.io/emmas-world/';
+        var shareData = {
+          title: "Emma's World — ¡Felices 2 Añitos!",
+          text: 'Descarga gratis el juego de cumpleaños #2 de Emma Isabella Bracovich Polanco 💖🎂',
+          url: shareUrl
+        };
+        if (navigator.share) {
+          navigator.share(shareData).catch(function () {});
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () {
+            showToast('🔗 Enlace copiado para compartir con la familia');
+          });
+        } else {
+          showToast('Comparte: ' + shareUrl);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
